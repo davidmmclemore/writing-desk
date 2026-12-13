@@ -18,3 +18,4 @@ Reviewed 2026-12-13 from https://github.com/davidmmclemore/gathered-pages-knowle
 | [standards/STORAGE.md](standards/STORAGE.md) | 6c10f2418f648386f97afddc46a949f1186994a9 | storage | None | Owner rollout request |
 | [decisions/ADR-0001-Document-Architecture.md](decisions/ADR-0001-Document-Architecture.md) | 6c10f2418f648386f97afddc46a949f1186994a9 | adr-0001-document-architecture | None | Owner rollout request |
 | [standards/DOCUMENT_STANDARD.md](standards/DOCUMENT_STANDARD.md) | 6c10f2418f648386f97afddc46a949f1186994a9 | document standard | Omitted links as central paths | Owner rollout request |
+| [product-knowledge/writing-desk.md](https://github.com/davidmmclemore/gathered-pages-knowledge/blob/99a5b490ee3b0f39b62871c6378b92168ebf78f8/product-knowledge/writing-desk.md) | 99a5b490ee3b0f39b62871c6378b92168ebf78f8 | Product planning | Integrated into local PRODUCT, DECISIONS and ROADMAP | Owner enrichment request 2026-12-13 |

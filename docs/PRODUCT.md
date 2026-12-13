@@ -1,10 +1,13 @@
-# The Writing Desk product
+# The Writing Desk · Cross-app writing planner
 
-## Existing workflow
+Repository synthesis · inferred rationale and exclusions · 2026-12-13 · [Central brief](https://github.com/davidmmclemore/gathered-pages-knowledge/blob/99a5b490ee3b0f39b62871c6378b92168ebf78f8/product-knowledge/writing-desk.md) · [Adoption record](shared/MANIFEST.md)
 
-- **Owner problem and intended users** — Plan writing across apps while drafts stay at source (README.md). Audience and pain points beyond that description are unknown.
-- **Desired outcome and success measure** — Preserve the documented workflow. Success threshold unknown.
-- **Scope and exclusions** — Isolated writingdesk tables and RSS discovery via app/api/discover/route.ts. Exclusions unknown.
-- **Existing workflow to preserve** — Discover an RSS entry and check the link leads to the original publication.
-- **Owner confirmation** — Unknown. Which sources are authoritative for completion?
+Deadlines and next actions get scattered across drafting tools. Give the writer a single planning view while keeping originals authoritative.
 
+## Workflow and boundaries
+
+Plan next steps and publication dates, link research and discover published entries via RSS.
+
+Isolated writingdesk tables and RSS discovery via app/api/discover/route.ts. Drafts remain in their originating applications. The desk does not take over editing.
+
+See [decisions](DECISIONS.md), [priorities](ROADMAP.md) and [workflow checks](FEATURES.md).

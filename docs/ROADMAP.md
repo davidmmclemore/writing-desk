@@ -1,10 +1,11 @@
 # The Writing Desk roadmap
 
-## Open product question
+## Direction · 2026-12-13
 
-- **Outcome and owner priority** — Which sources are authoritative for completion?
-- **Status and target if agreed** — Unknown. No target inferred.
-- **Dependencies and risks** — Review [product](PRODUCT.md) and existing owner decisions before scheduling.
-- **Exit criteria** — Record owner confirmation and acceptance evidence.
-- **Related feature and decision** — [Workflow](FEATURES.md) and [decisions](DECISIONS.md).
+Desired additions and development order remain unknown. No new feature commitment inferred.
 
+## Owner question
+
+Which sources are authoritative for completion?
+
+Record confirmation and rationale in [decisions](DECISIONS.md). No target date agreed. Check [feature evidence](FEATURES.md) against the [product scope](PRODUCT.md) before scheduling.

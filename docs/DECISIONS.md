@@ -9,3 +9,6 @@
 - **Shared decision or override reference** — [ADR-0001](shared/decisions/ADR-0001-Document-Architecture.md) governs user documents only. Implementation parity is unverified.
 - **Superseded by** — No superseding record identified.
 
+## Product review · 2026-12-13
+
+[Repository synthesis](PRODUCT.md) · No app-specific owner approval identified in the reviewed records. Treat the workflow as repository evidence and the design rationale and exclusions as inferences.
