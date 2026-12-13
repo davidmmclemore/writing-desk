@@ -43,3 +43,8 @@ Existing project: `writing-desk`, team `david-mclemores-projects`. Framework: Ne
 Data routes recheck authenticated identity and active membership on every request. Tables independently enforce ownership and membership. Private data has no shared cache and is never cached by the service worker. Explicit saves retain the editor after failures and reject stale versions rather than overwriting another tab.
 
 Online access is required to save. There is no offline edit queue or browser recovery cache. External publication is not triggered by calendar entries. See [integration capabilities](docs/INTEGRATIONS.md) for supported connections and actual boundaries.
+
+
+## Engineering knowledge
+
+Plan writing across apps while drafts stay at source. Use Node.js and npm with isolated configuration. Run `npm ci` then `npm run dev`. See [current state](docs/CURRENT_STATE.md), [testing](docs/TESTING.md) and [handoff](docs/HANDOFF.md).
