@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fileParagraphs} from '../lib/paragraphs.mjs';
+import {mapSource} from '../lib/domain.mjs';
+const base='https://paragraph.example.org';
+const answer=(body,status=200)=>{const calls=[];return {calls,request:async(url,options)=>{calls.push({url:String(url),options});return typeof body==='string'?new Response(body,{status}):Response.json(body,{status});}};};
+const files=(list,rows)=>({version:1,target:'production',authority:'files',[list]:rows});
+const read=(a,source='paragraphs')=>fileParagraphs(source,{base,token:'session',request:a.request});
+test('without an address, and for other sources, nothing is asked',async()=>{const a=answer({});assert.equal(await fileParagraphs('paragraphs',{base:'',token:'session',request:a.request}),null);assert.equal(await fileParagraphs('piece',{base,token:'session',request:a.request}),null);assert.equal(a.calls.length,0);});
+test('current paragraphs come from the files, with their own links',async()=>{const a=answer(files('paragraphs',[{id:'p1',title:'New',body:'<p>Salt &amp; 2 &lt; 3</p>',is_archived:false,updated_at:'2026-12-23T00:00:00Z',url:base+'/?paragraph=p1'},{id:'p2',title:'Old',body:'',is_archived:true}]));const rows=await read(a);
+assert.equal(a.calls[0].url,base+'/api/storage/reader/v1/paragraphs');assert.equal(a.calls[0].options.headers.Authorization,'Bearer session');assert.equal(a.calls[0].options.redirect,'error');
+assert.deepEqual(rows.map(r=>r.id),['p1']);const item=mapSource('paragraphs',rows[0],base);assert.deepEqual([item.title,item.url,item.summary,item.status],['New',base+'/?paragraph=p1','Salt & 2 < 3','saved']);});
+test('drafts come from the files',async()=>{const a=answer(files('drafts',[{id:'d1',draft_date:'2026-12-20',body:'<p>Half</p>',reference:null,prompt:null}]));const [row]=await read(a,'paragraph-drafts');assert.equal(a.calls[0].url,base+'/api/storage/reader/v1/drafts');const item=mapSource('paragraph-drafts',row,base);assert.deepEqual([item.title,item.url,item.stage],['Paragraph draft · 2026-12-20',base+'/','drafting']);});
+test('the database is used while it is in charge, and for people without files',async()=>{assert.equal(await read(answer({version:1,target:'production',authority:'original'})),null);assert.equal(await read(answer({error:'not-this-owner'},403)),null);});
+test('an unclear answer is an error, never a short list or old rows',async()=>{for(const a of [answer('<!doctype html>'),answer({error:'library-incomplete'},503),answer({error:'unauthenticated'},401),answer({error:'not-found'},404),answer({version:2,target:'production',authority:'original'}),answer({...files('paragraphs',[]),target:'sandbox'}),answer(files('paragraphs',[{title:'No id',body:''}])),answer(files('paragraphs',[{id:'a',body:''},{id:'a',body:''}])),answer(files('drafts',[])),{request:async()=>{throw new TypeError('redirect');}}])await assert.rejects(read(a),/could not be read/);
+await assert.rejects(fileParagraphs('paragraphs',{base:'http://paragraph.example.org',token:'session'}),/not valid/);await assert.rejects(fileParagraphs('paragraphs',{base}),/sign in again/);});
